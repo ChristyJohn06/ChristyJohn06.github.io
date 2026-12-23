@@ -5,9 +5,9 @@ const library={
   corel:{name:'Corel Linux · Operating Systems',pages:2},
   resume:{name:'Christy John · Résumé',pages:2},
   publication:{name:'InvestGuru · Publication Certificate',file:'investguru-publication.pdf'},
-  tzahu:{name:'ExecTrack Pro · Company Letter',file:'tzahu-exectrack-pro.pdf'}
+
 }
-DATA.certifications.forEach(c=>library[c.id]=c)
+DATA.certifications.concat(DATA.supporting).forEach(c=>library[c.id]=c)
 let returnFocus
 function showDoc(id){
   const doc=library[id]
@@ -16,6 +16,7 @@ function showDoc(id){
     document.querySelector(innerWidth<760?'#cmdkBtnMobile':'#cmdkBtnDesktop'):document.activeElement
   const save=document.querySelector('#save')
   document.querySelector('#docTitle').textContent=doc.name
+  save.textContent=id==='internship'?'Download redacted copy':'Download Original'
   save.href='documents/'+(doc.file||id+'.pdf')
   save.download=doc.download||'Christy_John_'+(doc.file||id+'.pdf').replaceAll('-','_')
   document.querySelector('#original').href=save.href
@@ -35,13 +36,25 @@ function showDoc(id){
       status.textContent='Preview unavailable. Use Open in New Tab or Download Original.'
     }
     sheets.append(status,im)
-    im.src=id==='ibm'?save.href:doc.pages?'previews/'+id+'-page'+i+'.jpg':
+    im.src=/\.(png|jpe?g|webp)$/i.test(save.href)?save.href:doc.pages?'previews/'+(id==='internship'?'infotact':id)+'-page'+i+'.jpg':
       'previews/'+id+(id==='cyber-first-responder'?'-page0':'-full')+'.webp'
   }
   viewer.showModal()
   sheets.scrollTo(0,0)
 }
+const expand=document.querySelector('#expandPreview')
+expand.hidden=!document.fullscreenEnabled
+expand.onclick=async()=>{
+  try{
+    if(document.fullscreenElement)await document.exitFullscreen()
+    else await document.querySelector('#previewFrame').requestFullscreen()
+  }catch{expand.hidden=true}
+}
+document.addEventListener('fullscreenchange',()=>{
+  expand.textContent=document.fullscreenElement?'Exit fullscreen':'Fullscreen'
+})
 viewer.onclose=()=>{
+  if(document.fullscreenElement)document.exitFullscreen()
   sheets.replaceChildren()
   returnFocus?.focus({preventScroll:true})
 }

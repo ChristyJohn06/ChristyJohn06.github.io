@@ -104,13 +104,18 @@ var DATA = {
       desc:"Client relationship management, business operations, internal team coordination, reports and documentation, customer interactions and workflow management." },
     { date:"Jan — Mar 2026", role:"Business Development Associate", org:"Tedora Hacker Academy Pvt. Ltd., Kerala",
       desc:"Client communication, customer engagement, lead generation, collaboration with technical/business teams, CRM management, sales documentation and operational workflows." },
-    { date:"Sep — Dec 2025", role:"Data Associate L1 — Python Development Intern", org:"Infotact Solutions, Bengaluru",
-      desc:"Python backend development, enterprise data processing, application workflow development, debugging, testing, SDLC and Agile methodology, QA/testing, troubleshooting, technical documentation and code review.",
+    { date:"5 Sep – 5 Dec 2025", role:"Data Associate L1 — Python Development Intern", org:"Infotact Solutions, Bengaluru",
+      desc:"Built Python and FastAPI backends for Server Shepherd and an AI-assisted diagramming tool. Used React, WebSockets and SQLite for real-time collaboration and data storage.",
       projects:["diagramtool","servershepherd"] }
   ],
   education: [
     { date:"2024 — 2026", role:"Master of Computer Applications (MCA) — Graduate", org:"LEAD College (Autonomous), Palakkad, Kerala", desc:"Completed 2026." },
     { date:"Completed 2024", role:"Bachelor of Computer Applications (BCA)", org:"University of Calicut, Kerala", desc:"Completed 2024." }
+  ],
+  supporting: [
+    {id:'course', name:'Generative AI: Elevate your Software Development Career', org:'IBM via Coursera', category:'Individual Course Certificate', date:'11 August 2026', file:'ibm-generative-ai-course.pdf', url:'https://coursera.org/verify/U1R3N9EKDLHW', download:'Christy_John_IBM_Generative_AI_Course.pdf'},
+    {id:'internship', name:'Python Development Internship · Employee ID redacted', org:'Infotact Solutions', category:'Internship Certificate', file:'infotact.pdf', pages:1, download:'Christy_John_Infotact_Internship_Redacted.pdf'},
+    {id:'tzahu', name:'Company Letter – ExecTrack Pro', org:'Tzahu Private Limited', category:'Employment', file:'tzahu-exectrack-pro.pdf'}
   ],
   certifications: [
   {
@@ -361,7 +366,7 @@ function openCase(p){
   modalTitle.textContent = p.title; modalSubtitle.textContent = p.category+' · '+p.context;
   var c = p.case;
   var linksHtml = p.github ? '<p>GitHub: <a href="'+p.github+'" target="_blank" rel="noopener" style="color:var(--cyan-soft);">'+(p.id==='field-tracking'?'Project documentation':p.id==='investguru'?'Stock analysis files':'View repository')+' ↗</a></p>' : '<p>No public repository link available for this project yet.</p>';
-  if(p.id==='field-tracking') linksHtml+='<button class="btn btn-outline btn-sm" data-doc="tzahu">View Company Letter</button>';
+  if(p.id==='field-tracking') linksHtml+='<button class="btn btn-outline btn-sm" data-doc="tzahu">View Company Letter</button> <a class="btn btn-outline btn-sm" href="documents/tzahu-exectrack-pro.pdf" download="Christy_John_ExecTrack_Pro_Letter.pdf">Download Company Letter</a>';
   var rows = [
     ["01","Overview","<p>"+c.overview+"</p>"],
     ["02","Key Features","<ul>"+c.features.map(function(f){return "<li>"+f+"</li>";}).join('')+"</ul>"],
@@ -369,6 +374,8 @@ function openCase(p){
     ["04","Architecture",archDiagramHtml(c.architecture)],
     ["05","Links",linksHtml]
   ];
+  if(p.id==='field-tracking') rows.push(['06','Application Screenshots',
+    '<div class="exec-shots"><img loading="lazy" src="previews/exec-login.webp" alt="FieldTracking sign-in screen"><img loading="lazy" src="previews/exec-tasks.webp" alt="Task dispatch with map and sample assignments"></div>']);
   modalBody.innerHTML = rows.map(function(r){
     return '<div class="case-row"><div class="case-num">'+r[0]+'</div><div><h4>'+r[1]+'</h4>'+r[2]+'</div></div>';
   }).join('');
@@ -404,6 +411,25 @@ function renderTimeline(id, entries){
       }).join('')+'</div>';
     }
     var entryEl = el('<div class="tl-entry"><div class="tl-dot"></div><div class="tl-card card"><div class="tl-date">'+e.date+'</div><h4>'+e.role+'</h4><div class="tl-org">'+e.org+'</div><p>'+e.desc+'</p>'+projLinks+'</div></div>');
+    const panel=entryEl.querySelector('.tl-card');
+    if(e.org.startsWith('Infotact')){
+      panel.insertAdjacentHTML('beforeend',`
+        <div class="evidence"><small>Python Development · Employee ID redacted on the public internship certificate</small>
+        <div class="credential-actions">
+          <button class="btn btn-grad btn-sm" data-doc="internship">View Internship Certificate</button>
+          <a class="btn btn-outline btn-sm" href="documents/infotact.pdf" download="Christy_John_Infotact_Internship_Redacted.pdf">Download Certificate</a>
+          <button class="btn btn-outline btn-sm" data-doc="python">View Training Certificate</button>
+        </div></div>`);
+    }
+    if(e.org.startsWith('Tzahu')){
+      panel.insertAdjacentHTML('beforeend',`
+        <div class="evidence"><small>Company letter · ExecTrack Pro · IT Sales Engineer, Software Sales · 20 April – 13 June 2026</small>
+        <div class="credential-actions">
+          <button class="btn btn-grad btn-sm" data-doc="tzahu">View Company Letter</button>
+          <button class="btn btn-outline btn-sm associated">View Associated Project</button>
+        </div></div>`);
+      panel.querySelector('.associated').onclick=()=>openCase(DATA.projects.find(p=>p.id==='field-tracking'));
+    }
     entryEl.querySelectorAll('.tl-proj-link').forEach(function(a){
       a.addEventListener('click', function(){
         var proj = DATA.projects.filter(function(p){return p.id===a.getAttribute('data-pid');})[0];
@@ -413,7 +439,14 @@ function renderTimeline(id, entries){
     wrap.appendChild(entryEl);
   });
 }
+function credentialSummary(){
+  const extras=DATA.certifications.filter(c=>c.extra).length;
+  const courses=DATA.supporting.filter(c=>c.id==='course').length;
+  return (DATA.certifications.length-extras)+' main credentials · '+courses+' supporting course · '+extras+' additional programmes';
+}
 function renderCerts(){
+  document.querySelector('#credentialSummary').textContent=credentialSummary();
+  const course=DATA.supporting.find(c=>c.id==='course');
   const toggle=document.querySelector('#moreTraining');
   const panel=document.querySelector('#trainingPanel');
   toggle.onclick=()=>{
@@ -431,12 +464,19 @@ function renderCerts(){
       ${c.credential?'<span class="credential-id">Credential ID · '+c.credential+'</span>':''}
       ${c.skills?'<div class="topics">'+c.skills.slice(0,2).map(x=>'<span>'+x+'</span>').join('')+'</div>':''}
       <div class="card-end">
-        ${c.courses?'<details><summary>Three courses</summary><ol>'+c.courses.map(t=>'<li>'+t+'</li>').join('')+'</ol><p>'+c.skills.slice(2).join(' · ')+'</p></details>':''}
-        ${c.url?'<a href="'+c.url+'" target="_blank" rel="noopener">'+(c.id==='ibm'?'Verify Credential':'Verification Portal')+' ↗</a>':''}
+        ${c.courses?'<details><summary>3 courses · 1 supporting certificate</summary><ol>'+c.courses.map(t=>'<li>'+t+'</li>').join('')+'</ol><p>'+c.skills.slice(2).join(' · ')+'</p>'+ `
+          <div class="course-panel">
+            <img src="previews/course.webp" alt="" loading="lazy">
+            <strong>${course.name}</strong><br>${course.date}
+            <button data-doc="course">View Individual Course Certificate</button>
+            <a href="${course.url}" target="_blank" rel="noopener">Verify Individual Course ↗</a>
+            <a href="documents/${course.file}" download="${course.download}">Download Course Certificate</a>
+          </div></details>`:''}
+        ${c.url?'<a href="'+c.url+'" target="_blank" rel="noopener">'+(c.id==='ibm'?'Verify Specialization':'Verification Portal')+' ↗</a>':''}
         ${c.id==='python'?'<details><summary>View Related Projects</summary><button data-project="servershepherd">Server Shepherd</button><button data-project="diagramtool">AI-Assisted Collaborative Diagramming Tool</button></details>':''}
         <div class="credential-actions">
-          <button class="btn btn-grad btn-sm" data-doc="${c.id}" aria-label="View Certificate · ${c.name}">View Certificate</button>
-          <a class="btn btn-outline btn-sm" href="documents/${c.file}" download="${c.download}" aria-label="Download Certificate · ${c.name}">Download</a>
+          <button class="btn btn-grad btn-sm" data-doc="${c.id}" aria-label="View ${c.id==='ibm'?'Specialization ':c.id==='python'?'Training ':''}Certificate · ${c.name}" >${c.id==='ibm'?'View Specialization':c.id==='python'?'View Training Certificate':'View Certificate'}</button>
+          <a class="btn btn-outline btn-sm" href="documents/${c.file}" download="${c.download}" aria-label="Download ${c.id==='ibm'?'Specialization ':c.id==='python'?'Training ':''}Certificate · ${c.name}" >Download</a>
         </div>
       </div>
     </article>`);
@@ -530,7 +570,8 @@ var termCommands = {
   experience: function(){ DATA.experience.forEach(function(e){ termPrint('- '+e.role+' @ '+e.org+' ['+e.date+']'); }); },
   education: function(){ DATA.education.forEach(function(e){ termPrint('- '+e.role+' — '+e.org+' ['+e.date+']'); }); },
   certifications: function(){
-    termPrint('6 main credentials · 2 additional workshops and training programmes');
+    termPrint(credentialSummary());
+    DATA.supporting.forEach(c=>termPrint(c.category+' · '+c.name+' — '+c.org));
     DATA.certifications.forEach(function(c){ termPrint((c.extra?'Additional · ':'')+c.name+' — '+c.org); });
   },
   publications: function(){ termPrint('- Corel Linux — Operating Systems'); termPrint('- InvestGuru — IJFMR Vol.6 Issue 2, Mar–Apr 2024 (DOI: 10.36948/ijfmr.2024.v06i02.15402)'); },
@@ -563,7 +604,7 @@ var cmdkActions = [
   {label:'Download Resume', run:function(){ handleResumeDownload(); }}, {label:'Contact Me', run:function(){ scrollToSel('#contact'); }}
 ];
 cmdkActions.push({label:'Read Corel Linux',run:()=>showDoc('corel')},{label:'InvestGuru publication certificate',run:()=>showDoc('publication')});
-DATA.certifications.forEach(function(c,i){
+DATA.certifications.concat(DATA.supporting).forEach(function(c,i){
   cmdkActions.push({label:c.name+' — '+c.org, keywords:[c.kind,c.category,c.credential,c.skills].join(' '),
     run:function(){ showDoc(c.id); }});
 });

@@ -336,7 +336,7 @@ The application combines Python-based log processing with real-time browser visu
 - Coordinated with internal teams and maintained project documentation.
 - Assisted with customer engagement and operational reporting.
 
-[Company Website ↗](https://www.tzahu.com/)
+[Company Website ↗](https://www.tzahu.com/) · [Company Letter – ExecTrack Pro](https://christyjohn06.github.io/documents/tzahu-exectrack-pro.pdf)
 
 ### Tedora Hacker Academy
 
@@ -359,6 +359,8 @@ The application combines Python-based log processing with real-time browser visu
 
 [Company Website ↗](https://www.infotact.in/)
 
+[Python Development internship certificate](https://christyjohn06.github.io/documents/infotact.pdf) (employee ID redacted) · [Training certificate](https://christyjohn06.github.io/documents/infotact-python-training.pdf)
+
 ---
 
 ## Education
@@ -373,6 +375,7 @@ The application combines Python-based log processing with real-time browser visu
 ## Certifications & Professional Training
 
 - [Generative AI for Software Developers Specialization](https://christyjohn06.github.io/documents/ibm-generative-ai-specialization.jpg) – IBM via Coursera · [Verify Credential](https://coursera.org/verify/specialization/GDN1H8UU0ECG)
+  - [Generative AI: Elevate your Software Development Career](https://christyjohn06.github.io/documents/ibm-generative-ai-course.pdf) · [Verify individual course](https://coursera.org/verify/U1R3N9EKDLHW)
 - [Python Development Training](https://christyjohn06.github.io/documents/infotact-python-training.pdf) – Infotact Solutions · [Verification Portal](https://infotact-certificate-verification.infotactlearning.in/)
 - [Android using Flutter](https://christyjohn06.github.io/documents/flutter.pdf) – Srishti Innovative Educational Services
 - [Web Development](https://christyjohn06.github.io/documents/web.pdf) – Malaaq Tech
@@ -458,6 +461,7 @@ ChristyJohn06.github.io/
 │   ├── infotact.pdf
 │   ├── web.pdf
 │   ├── ibm-generative-ai-specialization.jpg
+│   ├── ibm-generative-ai-course.pdf
 │   ├── infotact-python-training.pdf
 │   ├── cyber-first-responder.pdf
 │   ├── coderzon-data-science.pdf

@@ -25,7 +25,7 @@
 {"@context":"https://schema.org","@type":"Person","name":"Christy John","jobTitle":"Software Developer",
 "url":"https://christyjohn06.github.io/","email":"mailto:christyjohn0607@gmail.com","telephone":"+91 9495870142",
 "address":{"@type":"PostalAddress","addressRegion":"Kerala","addressCountry":"IN"},
-"hasCredential":[{"@type": "EducationalOccupationalCredential", "name": "Generative AI for Software Developers", "credentialCategory": "Specialization", "url": "https://christyjohn06.github.io/documents/ibm-generative-ai-specialization.jpg"}, {"@type": "EducationalOccupationalCredential", "name": "Python Development Training", "credentialCategory": "Training", "url": "https://christyjohn06.github.io/documents/infotact-python-training.pdf"}, {"@type": "EducationalOccupationalCredential", "name": "Android using Flutter", "credentialCategory": "Participation", "url": "https://christyjohn06.github.io/documents/flutter.pdf"}, {"@type": "EducationalOccupationalCredential", "name": "Web Development", "credentialCategory": "Completion", "url": "https://christyjohn06.github.io/documents/web.pdf"}, {"@type": "EducationalOccupationalCredential", "name": "Data Analytics", "credentialCategory": "Completion", "url": "https://christyjohn06.github.io/documents/analytics.pdf"}, {"@type": "EducationalOccupationalCredential", "name": "Cyber First Responder Awareness Programme", "credentialCategory": "Awareness", "url": "https://christyjohn06.github.io/documents/cyber-first-responder.pdf"}, {"@type": "EducationalOccupationalCredential", "name": "Data Science Workshop", "credentialCategory": "Certificate of Participation", "url": "https://christyjohn06.github.io/documents/coderzon-data-science.pdf"}, {"@type": "EducationalOccupationalCredential", "name": "Voice of Stakeholder (VOS) Training", "credentialCategory": "Certificate of Appreciation", "url": "https://christyjohn06.github.io/documents/kdisc-vos-training.pdf"}],
+"hasCredential":[{"@type":"EducationalOccupationalCredential","name":"Generative AI: Elevate your Software Development Career","credentialCategory":"Course","url":"https://christyjohn06.github.io/documents/ibm-generative-ai-course.pdf"},{"@type":"EducationalOccupationalCredential","name":"Python Development Internship","credentialCategory":"Internship","url":"https://christyjohn06.github.io/documents/infotact.pdf"},{"@type": "EducationalOccupationalCredential", "name": "Generative AI for Software Developers", "credentialCategory": "Specialization", "url": "https://christyjohn06.github.io/documents/ibm-generative-ai-specialization.jpg"}, {"@type": "EducationalOccupationalCredential", "name": "Python Development Training", "credentialCategory": "Training", "url": "https://christyjohn06.github.io/documents/infotact-python-training.pdf"}, {"@type": "EducationalOccupationalCredential", "name": "Android using Flutter", "credentialCategory": "Participation", "url": "https://christyjohn06.github.io/documents/flutter.pdf"}, {"@type": "EducationalOccupationalCredential", "name": "Web Development", "credentialCategory": "Completion", "url": "https://christyjohn06.github.io/documents/web.pdf"}, {"@type": "EducationalOccupationalCredential", "name": "Data Analytics", "credentialCategory": "Completion", "url": "https://christyjohn06.github.io/documents/analytics.pdf"}, {"@type": "EducationalOccupationalCredential", "name": "Cyber First Responder Awareness Programme", "credentialCategory": "Awareness", "url": "https://christyjohn06.github.io/documents/cyber-first-responder.pdf"}, {"@type": "EducationalOccupationalCredential", "name": "Data Science Workshop", "credentialCategory": "Certificate of Participation", "url": "https://christyjohn06.github.io/documents/coderzon-data-science.pdf"}, {"@type": "EducationalOccupationalCredential", "name": "Voice of Stakeholder (VOS) Training", "credentialCategory": "Certificate of Appreciation", "url": "https://christyjohn06.github.io/documents/kdisc-vos-training.pdf"}],
 "sameAs":["https://github.com/ChristyJohn06","https://www.linkedin.com/in/christy-john-4ab98224a"]}
 </script>
 </head>
@@ -181,6 +181,7 @@
           <a class="btn btn-grad btn-sm" href="https://www.ijfmr.com/papers/2024/2/15402.pdf" target="_blank" rel="noopener">Read Research Paper</a>
           <a class="btn btn-outline btn-sm" href="https://doi.org/10.36948/ijfmr.2024.v06i02.15402" target="_blank" rel="noopener">Visit Official Publication</a>
           <button class="btn btn-outline btn-sm" data-doc="publication">View Publication Certificate</button>
+          <a class="btn btn-outline btn-sm" href="documents/investguru-publication.pdf" download="Christy_John_InvestGuru_Publication.pdf">Download Publication Certificate</a>
           <a class="btn btn-outline btn-sm" href="https://github.com/ChristyJohn06/InvestGuru" target="_blank" rel="noopener">View GitHub Repository</a></div>
       </div>
     </div>
@@ -206,6 +207,7 @@
       <h2 class="section-title">Certifications &amp; Professional Training</h2>
       <p class="credential-intro">Industry-recognised courses, technical training and professional development across software engineering, artificial intelligence and emerging technologies.</p>
     </div>
+    <p id="credentialSummary"></p>
     <div class="certs-row" id="certsGrid"></div>
     <button id="moreTraining" aria-expanded="false" aria-controls="trainingPanel">Additional Training &amp; Workshops</button>
     <div id="trainingPanel" inert><div><div class="certs-row" id="trainingGrid"></div></div></div>
@@ -330,13 +332,13 @@
 </div>
 
 <dialog id="viewer" aria-labelledby="docTitle">
-  <div class="vhead"><strong id="docTitle"></strong><button id="dismiss" autofocus aria-label="Close preview">Close ×</button></div>
+  <div id="previewFrame"><div class="vhead"><strong id="docTitle"></strong><button id="dismiss" autofocus aria-label="Close preview">Close ×</button></div>
   <div class="pdf-tools">
     <a id="save" download>Download Original</a>
     <a id="original" target="_blank" rel="noopener">Open in New Tab ↗</a>
-    <button id="zoom">Zoom in</button>
+    <button id="expandPreview" hidden>Fullscreen</button><button id="zoom">Zoom in</button>
   </div>
-  <div id="sheets" tabindex="0" aria-label="Document pages"></div>
+  <div id="sheets" tabindex="0" aria-label="Document pages"></div></div>
 </dialog>
 <script src="assets/demos.js" defer></script>
 <script src="assets/portfolio.js" defer></script>

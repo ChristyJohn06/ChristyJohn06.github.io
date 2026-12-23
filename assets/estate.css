@@ -49,7 +49,16 @@ header.nav{background:#faf8eff5;backdrop-filter:blur(14px);border-bottom:1px sol
 #trainingGrid{grid-template-columns:repeat(2,minmax(0,1fr));padding:20px 0}
 #trainingGrid img{height:160px}
 #viewer{margin:auto;padding:0;border:none;border-radius:10px;width:min(980px,96vw);background:var(--bg);color:var(--text);max-height:94dvh}
-#viewer[open]{display:flex;flex-direction:column}
+#viewer[open],#previewFrame{display:flex;flex-direction:column;min-height:0}
+#previewFrame:fullscreen{background:var(--bg);color:var(--text)}
+#viewer .pdf-tools{flex-wrap:wrap;gap:6px}
+#credentialSummary{color:var(--amber);font-size:14px;margin-bottom:18px}
+.evidence,.course-panel{border-top:1px solid var(--border);padding-top:12px;margin-top:14px}
+.evidence small{color:var(--text-dim);font-size:14px}
+.exec-shots img,.course-panel img{display:block;width:100%;height:auto;margin:12px auto;border:1px solid var(--border);border-radius:6px}
+.course-panel a{display:block;text-decoration:underline;padding:9px 0}
+@media(max-width:500px){#viewer .pdf-tools>*{flex:1 1 44%;text-align:center}}
+
 #viewer::backdrop{background:#08281fbc}
 .vhead,.pdf-tools{display:flex;align-items:center;gap:12px;padding:6px 16px;justify-content:space-between;font-size:14px}
 .vhead strong{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
