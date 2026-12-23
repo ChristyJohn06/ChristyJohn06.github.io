@@ -20,18 +20,47 @@ header.nav{background:#faf8eff5;backdrop-filter:blur(14px);border-bottom:1px sol
 .section-title{font-size:clamp(34px,4vw,54px)}.project-body h3{font-size:29px}
 .journey-rail{opacity:.5}.card{box-shadow:none;background:var(--surface)}.project-visual,.term-frame,.term-live{--text:#f7f1da;--text-dim:#d8e5db;--cyan-soft:#a4e4be;--amber-soft:#efc782;--border:#ffffff30;--border-strong:#ffffff3b;color:var(--text);background:#193d33}
 .term-bar{background:#102f26}.profile-code{margin:22px 0}.profile-code summary{cursor:pointer;color:var(--cyan);font-weight:600;margin-bottom:12px}.tl-org a{text-decoration:underline;text-underline-offset:4px}.cmdk-item{display:flex;width:100%;text-align:left;background:transparent;border:0}
-.cert-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.proof{background:none;color:var(--text);width:100%;text-align:left;border:none;margin-bottom:10px;font-weight:600}.proof img{object-fit:contain;display:block;background:white;width:100%;height:auto;aspect-ratio:1.57;border:1px solid var(--border);border-radius:6px;margin-bottom:12px}.proof:hover span{text-decoration:underline}
-#viewer{margin:auto;border:none;border-radius:10px;width:min(950px,94vw);background:var(--bg);color:var(--text);max-height:92dvh}
-.cert-card details{font-size:.9rem;overflow-wrap:anywhere}
-.cert-card summary{cursor:pointer;text-decoration:underline}
-.cert-card details p{margin:8px 0}
-.pdf-tools{display:flex;align-items:center;justify-content:space-between;padding:0 16px 10px;font-size:14px}
-.pdf-tools a{text-decoration:underline}
-.pdf-tools button{padding:10px;color:var(--text);background:white;border:1px solid var(--border);border-radius:5px}
-.pdf-tools + #sheets{max-height:65dvh}
-#sheets img.enlarged{width:1800px;max-width:none}
-#viewer::backdrop{background:#08281fbc}.vhead{display:flex;align-items:center;gap:17px;flex-wrap:wrap;padding:14px 20px;font-size:14px}.vhead strong{flex:1;min-width:115px}.vhead a{text-decoration:underline}.vhead button{background:var(--text);color:white;border:0;border-radius:4px;padding:10px 14px}
-#sheets{overflow:auto;max-height:calc(92dvh - 110px);background:#e0ddce;padding:10px}#sheets img{display:block;width:100%;margin:auto auto 10px}
+.credential-intro{max-width:76ch;color:var(--text-dim);line-height:1.6;margin:8px 0 26px}
+.certs-row{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:22px}
+.cert-card{display:flex;flex-direction:column;gap:10px;transition:box-shadow .2s,border-color .2s}
+.cert-card:hover{border-color:#bc995d;box-shadow:0 8px 22px #4138170e}
+.cert-card .proof{display:block;width:100%;background:white;border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:6px}
+.proof img{object-fit:contain;display:block;width:100%;height:auto;aspect-ratio:1.52}
+.cert-card small{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--amber)}
+.cert-card h3{font:600 23px/1.16 Georgia,serif;letter-spacing:-.45px;text-wrap:balance}
+.cert-card .cert-org,.cert-card p,.card-end{font-size:14px;line-height:1.55;margin:0;color:var(--text-dim)}
+.cert-card .cert-org{font-weight:600;color:var(--text)}
+.credential-id,.topics{font-size:12px;color:var(--text-dim)}
+.topics,.credential-actions{display:flex;flex-wrap:wrap;gap:7px}
+.topics span{background:var(--bg-soft);border-radius:4px;padding:4px 8px}
+.card-end{margin-top:auto;padding-top:6px;width:100%}
+.card-end>a,.card-end summary,.card-end details button{display:block;cursor:pointer;color:var(--cyan);text-align:left;background:none;text-decoration:underline;text-underline-offset:3px;padding:7px 0}
+.card-end summary{display:list-item}
+.card-end ol{padding-left:20px}
+.credential-actions{margin-top:12px}
+.credential-actions .btn{min-height:44px;padding:9px 12px;font-size:13px}
+.cert-card .credential-actions>*{flex:auto;justify-content:center}
+#moreTraining{margin-top:26px;display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border-block:1px solid var(--border);color:var(--text);text-align:left;padding:18px 4px;font:21px Georgia}
+#moreTraining:after{content:'+';color:var(--amber);font-size:26px}
+#moreTraining[aria-expanded=true]:after{content:'−'}
+#trainingPanel{display:grid;grid-template-rows:1fr;transition:grid-template-rows .28s ease}
+#trainingPanel[inert]{grid-template-rows:0fr}
+#trainingPanel>div{min-height:0;overflow:hidden}
+#trainingGrid{grid-template-columns:repeat(2,minmax(0,1fr));padding:20px 0}
+#trainingGrid img{height:160px}
+#viewer{margin:auto;padding:0;border:none;border-radius:10px;width:min(980px,96vw);background:var(--bg);color:var(--text);max-height:94dvh}
+#viewer[open]{display:flex;flex-direction:column}
+#viewer::backdrop{background:#08281fbc}
+.vhead,.pdf-tools{display:flex;align-items:center;gap:12px;padding:6px 16px;justify-content:space-between;font-size:14px}
+.vhead strong{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pdf-tools a{text-decoration:underline;padding:10px 0}
+#viewer button{flex:none;background:var(--text);color:white;border-radius:5px;min-height:42px;padding:8px 12px}
+#sheets{min-height:0;overflow:auto;background:#e0ddce;padding:8px;overscroll-behavior:contain}
+#sheets img{display:block;width:100%;margin:0 auto 8px}
+#sheets.large img{width:1750px;max-width:none}
+@media(max-width:1050px){.certs-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.certs-row,#trainingGrid{grid-template-columns:1fr}.pdf-tools{font-size:12px;gap:6px;padding:4px 8px}.card-end summary,.card-end>a{padding:12px 0}}
+@media(prefers-reduced-motion:reduce){#trainingPanel,.cert-card{transition:none}}
 body:has(dialog[open]){overflow:hidden}.modal,.cmdk,.cmdk-box{background:var(--bg)}.modal-close,.cmdk-input{color:var(--text)}
 *{min-width:0}a,p,.line{overflow-wrap:anywhere}section{scroll-margin-top:64px}
 @media(max-width:1000px){.hero-grid{grid-template-columns:1fr 42%;gap:4px}.hero h1{font-size:clamp(54px,8vw,80px)}#cmdkBtnMobile{display:flex}#cmdkBtnDesktop{display:none}.lead{font-size:20px}.hero-actions .btn{padding:10px 12px}.hero-desc{font-size:15px}}

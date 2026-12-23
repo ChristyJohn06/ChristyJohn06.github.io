@@ -1,49 +1,60 @@
 const viewer=document.querySelector('#viewer')
-const cyber=DATA.certifications.find(c=>c.id==='cyber-first-responder')
-const downloadName='Christy_John_Cyber_First_Responder_Kerala_Police.pdf'
-const docNames={[cyber.id]:cyber.name,corel:'Operating Systems — Corel Linux',resume:'Christy John · Résumé',analytics:'Data Analytics',web:'Web Development',flutter:'Android using Flutter',infotact:'Python Development Internship',ibm:'Generative AI for Software Developers'}
+const sheets=document.querySelector('#sheets')
+const zoom=document.querySelector('#zoom')
+const library={
+  corel:{name:'Corel Linux · Operating Systems',pages:2},
+  resume:{name:'Christy John · Résumé',pages:2},
+  publication:{name:'InvestGuru · Publication Certificate',file:'investguru-publication.pdf'},
+  tzahu:{name:'ExecTrack Pro · Company Letter',file:'tzahu-exectrack-pro.pdf'}
+}
+DATA.certifications.forEach(c=>library[c.id]=c)
+let returnFocus
 function showDoc(id){
- document.querySelector('#docTitle').textContent=docNames[id]
- const save=document.querySelector('#save')
- save.href='documents/'+id+'.pdf';save.download=id===cyber.id?downloadName:'Christy_John_'+id+'.pdf'
- const sheets=document.querySelector('#sheets')
- sheets.replaceChildren()
- viewer.querySelectorAll('.pdf-tools').forEach(node=>node.remove())
- if(id===cyber.id){
-   const tools=document.createElement('div')
-   tools.className='pdf-tools'
-   const zoom=document.createElement('button')
-   zoom.textContent='Zoom in'
-   zoom.onclick=()=>{
-     const large=sheets.querySelector('img').classList.toggle('enlarged')
-     zoom.textContent=large?'Fit page':'Zoom in'
-   }
-   tools.append(external(save.href,'Open original PDF'),zoom)
-   sheets.before(tools)
- }
- for(let i=0;i<(['corel','resume'].includes(id)?2:1);i++){
- const im=new Image();im.alt=docNames[id]+' · page '+(i+1)
- im.src='previews/'+id+'-page'+i+(id===cyber.id?'.webp':'.jpg');sheets.append(im)}
- viewer.showModal();sheets.scrollTop=0
+  const doc=library[id]
+  if(!doc)return
+  returnFocus=document.querySelector('.cmdk-overlay.open')?
+    document.querySelector(innerWidth<760?'#cmdkBtnMobile':'#cmdkBtnDesktop'):document.activeElement
+  const save=document.querySelector('#save')
+  document.querySelector('#docTitle').textContent=doc.name
+  save.href='documents/'+(doc.file||id+'.pdf')
+  save.download=doc.download||'Christy_John_'+(doc.file||id+'.pdf').replaceAll('-','_')
+  document.querySelector('#original').href=save.href
+  sheets.replaceChildren()
+  sheets.classList.remove('large')
+  zoom.textContent='Zoom in'
+  zoom.onclick=()=>{zoom.textContent=sheets.classList.toggle('large')?'Fit page':'Zoom in'}
+  for(let i=0;i<(doc.pages||1);i++){
+    const status=document.createElement('p')
+    status.setAttribute('role','status')
+    status.textContent='Loading page '+(i+1)+'…'
+    const im=new Image()
+    im.alt=doc.name+' · page '+(i+1)
+    im.onload=()=>status.remove()
+    im.onerror=()=>{
+      im.remove()
+      status.textContent='Preview unavailable. Use Open in New Tab or Download Original.'
+    }
+    sheets.append(status,im)
+    im.src=id==='ibm'?save.href:doc.pages?'previews/'+id+'-page'+i+'.jpg':
+      'previews/'+id+(id==='cyber-first-responder'?'-page0':'-full')+'.webp'
+  }
+  viewer.showModal()
+  sheets.scrollTo(0,0)
+}
+viewer.onclose=()=>{
+  sheets.replaceChildren()
+  returnFocus?.focus({preventScroll:true})
 }
 document.querySelector('#dismiss').onclick=()=>viewer.close()
-viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
+viewer.onclick=e=>{
+  const r=viewer.getBoundingClientRect()
+  if(e.target===viewer&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))viewer.close()
+}
 document.querySelector('#openCorelPdf').dataset.doc='corel'
-document.querySelectorAll('.cert-card').forEach((card,i)=>{
- const id=DATA.certifications[i].id||['analytics','web','flutter','infotact','ibm'][i]
- const b=document.createElement('button');b.className='proof';b.dataset.doc=id
- b.innerHTML='<img loading="lazy" width="430" height="265" alt="" src="previews/'+id+(id===cyber.id?'.webp':'-thumb0.jpg')+'"><span>View certificate ↗</span>'
- b.setAttribute('aria-label','View certificate · '+docNames[id]);card.prepend(b)
- if(id===cyber.id){
-   const link=document.createElement('a')
-   link.className='btn btn-outline btn-sm'
-   link.href='documents/'+id+'.pdf'
-   link.download=downloadName
-   link.textContent='Download certificate'
-   card.append(link)
- }
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-doc]')
+  if(b){b.focus({preventScroll:true});showDoc(b.dataset.doc)}
 })
-document.addEventListener('click',e=>{const b=e.target.closest('[data-doc]');if(b)showDoc(b.dataset.doc)})
 const orgs=['https://www.tzahu.com/','https://tedoraacademy.com/','https://infotact.in/','https://lead.ac.in/','https://www.uoc.ac.in/']
 function external(url,title,cls=''){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=title+' ↗';a.className=cls;return a}
 document.querySelectorAll('.tl-org').forEach((e,i)=>e.replaceChildren(external(orgs[i],e.textContent)))
@@ -59,7 +70,7 @@ document.querySelector('.logo').addEventListener('click',()=>{if(mobileMenu.clas
 
 document.querySelectorAll('.journey-rail svg').forEach(e=>e.setAttribute('aria-hidden','true'))
 document.addEventListener('keydown',e=>{
- if(e.key!=='Tab')return
+ if(viewer.open||e.key!=='Tab')return
  const root=document.querySelector('.cmdk-overlay.open')||document.querySelector('.modal-overlay.open')
  if(!root)return
  const items=root.querySelectorAll('button,input,a[href]')

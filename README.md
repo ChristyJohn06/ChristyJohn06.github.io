@@ -183,6 +183,8 @@ The project explores how mobile applications, location services and backend APIs
 
 [![Documentation](https://img.shields.io/badge/Project_Documentation-154734?style=flat-square&logo=github&logoColor=white)](https://github.com/ChristyJohn06/ExecTrack-Pro-docs)
 
+[View Company Letter](https://christyjohn06.github.io/documents/tzahu-exectrack-pro.pdf)
+
 ---
 
 ### 02 · InvestGuru
@@ -368,24 +370,31 @@ The application combines Python-based log processing with real-time browser visu
 
 ---
 
-## Certifications
+## Certifications & Professional Training
 
-| Certification | Issuing Organization | Year |
-|---|---|---|
-| Generative AI for Software Developers | IBM · Coursera | 2026 |
-| Python Development Internship | Infotact Solutions | 2025 |
-| Android Application Development using Flutter | Srishti Innovative Educational Services | 2025 |
-| Web Development | Malaaq Tech | 2023 |
-| Data Analytics | STAIR Progressive Minds | 2024 |
-| [Cyber First Responder](https://christyjohn06.github.io/documents/cyber-first-responder.pdf) | Kerala Police | — |
+- [Generative AI for Software Developers Specialization](https://christyjohn06.github.io/documents/ibm-generative-ai-specialization.jpg) – IBM via Coursera · [Verify Credential](https://coursera.org/verify/specialization/GDN1H8UU0ECG)
+- [Python Development Training](https://christyjohn06.github.io/documents/infotact-python-training.pdf) – Infotact Solutions · [Verification Portal](https://infotact-certificate-verification.infotactlearning.in/)
+- [Android using Flutter](https://christyjohn06.github.io/documents/flutter.pdf) – Srishti Innovative Educational Services
+- [Web Development](https://christyjohn06.github.io/documents/web.pdf) – Malaaq Tech
+- [Data Analytics](https://christyjohn06.github.io/documents/analytics.pdf) – STAIR Progressive Minds Private Limited
+- [Cyber First Responder Awareness Programme](https://christyjohn06.github.io/documents/cyber-first-responder.pdf) – Kerala Police
+
+## Additional Training & Workshops
+
+- [Data Science Workshop](https://christyjohn06.github.io/documents/coderzon-data-science.pdf) – CODERZON Technologies
+- [Voice of Stakeholder (VOS) Training](https://christyjohn06.github.io/documents/kdisc-vos-training.pdf) – Kerala Development and Innovation Strategic Council (K-DISC)
 
 [![Certificates](https://img.shields.io/badge/View_Original_Certificates-154734?style=for-the-badge)](https://christyjohn06.github.io/#certifications)
 
 ---
 
-## Research and Publications
+## Research & Publications
 
-### InvestGuru — Stock Analysis and Future Prediction Using LSTM
+### InvestGuru
+
+Veena V Nair, Mrithul Rajesh R, Sanjay U Menon, Christy John and Praveen S
+
+A study of stock analysis and future prediction using LSTM.
 
 A research paper exploring the application of Long Short-Term Memory neural networks to stock market analysis and financial forecasting.
 
@@ -398,7 +407,7 @@ A research paper exploring the application of Long Short-Term Memory neural netw
 | Research Area | Machine Learning and Predictive Analytics |
 | DOI | [10.36948/ijfmr.2024.v06i02.15402](https://doi.org/10.36948/ijfmr.2024.v06i02.15402) |
 
-[Read Research Paper ↗](https://doi.org/10.36948/ijfmr.2024.v06i02.15402)
+[Read Research Paper](https://www.ijfmr.com/papers/2024/2/15402.pdf) · [View Publication Certificate](https://christyjohn06.github.io/documents/investguru-publication.pdf)
 
 ### Operating Systems — Corel Linux
 
@@ -447,7 +456,14 @@ ChristyJohn06.github.io/
 │   ├── flutter.pdf
 │   ├── ibm.pdf
 │   ├── infotact.pdf
-│   └── web.pdf
+│   ├── web.pdf
+│   ├── ibm-generative-ai-specialization.jpg
+│   ├── infotact-python-training.pdf
+│   ├── cyber-first-responder.pdf
+│   ├── coderzon-data-science.pdf
+│   ├── kdisc-vos-training.pdf
+│   ├── investguru-publication.pdf
+│   └── tzahu-exectrack-pro.pdf
 │
 └── previews/
     └── Document and certificate preview images

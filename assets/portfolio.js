@@ -113,19 +113,145 @@ var DATA = {
     { date:"Completed 2024", role:"Bachelor of Computer Applications (BCA)", org:"University of Calicut, Kerala", desc:"Completed 2024." }
   ],
   certifications: [
-    { name:"Data Analytics", org:"Signa Tech", year:"2023" },
-    { name:"Web Development", org:"Malaaq Tech", year:"2023" },
-    { name:"Android Development using Flutter", org:"Srishti Innovative Educational Services", year:"2025" },
-    { name:"Python Development Internship", org:"Infotact Solutions", year:"Issued Sep 2025" },
-    { name:"Generative AI for Software Developers Specialization", org:"IBM · Coursera", year:"Completed" , url:"https://www.coursera.org/specializations/generative-ai-for-software-developers" },
-    {
-      id:'cyber-first-responder', name:'Cyber First Responder', org:'Kerala Police',
-      programme:'Cyber First Responder Awareness Programme', credential:'87713000039133397',
-      category:'Cybersecurity Awareness', year:'Completed',
-      description:'Successfully completed the Cyber First Responder Awareness Programme conducted by Kerala Police and took the Cyber Safety Pledge, demonstrating a commitment to responsible digital practices, online safety and cybersecurity awareness.',
-      skills:['Cybersecurity Awareness','Cyber Safety','Information Security Awareness','Responsible Digital Practices']
-    }
-  ]
+  {
+    "id": "ibm",
+    "name": "Generative AI for Software Developers",
+    "org": "IBM via Coursera",
+    "category": "Artificial Intelligence",
+    "kind": "Specialization",
+    "date": "11 August 2026",
+    "description": "Completed a three-course specialization covering generative AI fundamentals, prompt engineering and the use of AI tools throughout the software development lifecycle.",
+    "skills": [
+      "Generative AI",
+      "Prompt Engineering",
+      "AI-Assisted Development",
+      "Software Engineering",
+      "Code Optimisation",
+      "Debugging"
+    ],
+    "courses": [
+      "Generative AI: Introduction and Applications",
+      "Generative AI: Prompt Engineering Basics",
+      "Generative AI: Elevate your Software Development Career"
+    ],
+    "credential": "GDN1H8UU0ECG",
+    "url": "https://coursera.org/verify/specialization/GDN1H8UU0ECG",
+    "file": "ibm-generative-ai-specialization.jpg",
+    "download": "Christy_John_IBM_Generative_AI_Specialization.jpg",
+    "thumb": "previews/ibm-generative-ai-specialization.webp"
+  },
+  {
+    "id": "python",
+    "name": "Python Development Training",
+    "org": "Infotact Solutions",
+    "category": "Software Development",
+    "kind": "Training",
+    "date": "5 September 2025 – 5 December 2025",
+    "description": "Completed Python development training and project requirements, building backend services for log monitoring and real-time collaboration.",
+    "skills": [
+      "Python",
+      "FastAPI",
+      "Backend Development"
+    ],
+    "credential": "4a57286b6845d68",
+    "url": "https://infotact-certificate-verification.infotactlearning.in/",
+    "file": "infotact-python-training.pdf",
+    "download": "Christy_John_Python_Development_Training.pdf",
+    "thumb": "previews/infotact-python-training.webp"
+  },
+  {
+    "id": "flutter",
+    "name": "Android using Flutter",
+    "org": "Srishti Innovative Educational Services",
+    "category": "Mobile Application Development",
+    "kind": "Participation",
+    "date": "23–29 March 2025",
+    "description": "Attended a one-week certificate course in Android application development using Flutter at Srishti Campus in Trivandrum.",
+    "skills": [
+      "Android",
+      "Flutter"
+    ],
+    "download": "Christy_John_Android_using_Flutter.pdf",
+    "file": "flutter.pdf",
+    "thumb": "previews/flutter.webp"
+  },
+  {
+    "id": "web",
+    "name": "Web Development",
+    "org": "Malaaq Tech",
+    "category": "Web Development",
+    "kind": "Completion",
+    "date": "5 May 2023",
+    "description": "Completed 15 days of virtual industrial training and an internship in web development from 15 to 30 April 2023.",
+    "skills": [
+      "Web Development"
+    ],
+    "download": "Christy_John_Web_Development.pdf",
+    "file": "web.pdf",
+    "thumb": "previews/web.webp"
+  },
+  {
+    "id": "analytics",
+    "name": "Data Analytics",
+    "org": "STAIR Progressive Minds Private Limited (Signa Tech)",
+    "category": "Data Analytics",
+    "kind": "Completion",
+    "date": "12 February 2024",
+    "description": "Completed a bootcamp in 2023 focused on developing practical data analytics skills.",
+    "skills": [
+      "Data Analysis"
+    ],
+    "download": "Christy_John_Data_Analytics.pdf",
+    "file": "analytics.pdf",
+    "thumb": "previews/analytics.webp"
+  },
+  {
+    "id": "cyber-first-responder",
+    "name": "Cyber First Responder Awareness Programme",
+    "org": "Kerala Police",
+    "category": "Cybersecurity Awareness",
+    "kind": "Awareness",
+    "date": "",
+    "description": "Completed the awareness programme and took the Cyber Safety Pledge, committing to responsible digital practices and online safety.",
+    "skills": [
+      "Cyber Safety",
+      "Cybersecurity Awareness",
+      "Information Security Awareness",
+      "Responsible Digital Practices"
+    ],
+    "credential": "87713000039133397",
+    "download": "Christy_John_Cyber_First_Responder_Kerala_Police.pdf",
+    "file": "cyber-first-responder.pdf",
+    "thumb": "previews/cyber-first-responder.webp"
+  },
+  {
+    "id": "coderzon",
+    "name": "Data Science Workshop",
+    "org": "CODERZON Technologies",
+    "category": "Data Science",
+    "kind": "Certificate of Participation",
+    "date": "15 November 2025",
+    "description": "Participated in an online workshop on data analysis, machine learning fundamentals and practical applications.",
+    "credential": "CDSW/1125/008",
+    "file": "coderzon-data-science.pdf",
+    "download": "Christy_John_Data_Science_Workshop.pdf",
+    "extra": true,
+    "thumb": "previews/coderzon-data-science.webp"
+  },
+  {
+    "id": "vos",
+    "name": "Voice of Stakeholder (VOS) Training",
+    "org": "Kerala Development and Innovation Strategic Council (K-DISC)",
+    "category": "Innovation",
+    "kind": "Certificate of Appreciation",
+    "date": "19 October 2025",
+    "description": "Completed Voice of Stakeholder training as part of the Young Innovators Program 8.0.",
+    "file": "kdisc-vos-training.pdf",
+    "download": "Christy_John_KDISC_VOS_Training.pdf",
+    "extra": true,
+    "thumb": "previews/kdisc-vos-training.webp"
+  }
+]
 };
 
 function el(html){ var t=document.createElement('template'); t.innerHTML=html.trim(); return t.content.firstElementChild; }
@@ -235,6 +361,7 @@ function openCase(p){
   modalTitle.textContent = p.title; modalSubtitle.textContent = p.category+' · '+p.context;
   var c = p.case;
   var linksHtml = p.github ? '<p>GitHub: <a href="'+p.github+'" target="_blank" rel="noopener" style="color:var(--cyan-soft);">'+(p.id==='field-tracking'?'Project documentation':p.id==='investguru'?'Stock analysis files':'View repository')+' ↗</a></p>' : '<p>No public repository link available for this project yet.</p>';
+  if(p.id==='field-tracking') linksHtml+='<button class="btn btn-outline btn-sm" data-doc="tzahu">View Company Letter</button>';
   var rows = [
     ["01","Overview","<p>"+c.overview+"</p>"],
     ["02","Key Features","<ul>"+c.features.map(function(f){return "<li>"+f+"</li>";}).join('')+"</ul>"],
@@ -250,7 +377,7 @@ function openCase(p){
 function closeCase(){ if(!overlay.classList.contains('open'))return;previousFocus?.focus({preventScroll:true});overlay.classList.remove('open'); document.body.style.overflow = ''; }
 document.getElementById('modalClose').addEventListener('click', closeCase);
 overlay.addEventListener('click', function(e){ if(e.target===overlay) closeCase(); });
-document.addEventListener('keydown', function(e){ if (e.key==='Escape'){ closeCase(); closeCmdk(); } });
+document.addEventListener('keydown', function(e){ if (e.key==='Escape' && !document.querySelector('dialog[open]')){ closeCase(); closeCmdk(); } });
 
 /* ---------- capabilities / skills / timelines / certs ---------- */
 function renderCapabilities(){
@@ -287,14 +414,34 @@ function renderTimeline(id, entries){
   });
 }
 function renderCerts(){
-  var grid = document.getElementById('certsGrid');
-  DATA.certifications.forEach(function(c){
-    var verify = c.url ? '<div style="margin-top:12px;"><a class="btn btn-outline btn-sm" href="'+c.url+'" target="_blank" rel="noopener">View on Coursera ↗</a></div>' : '';
-    if(c.credential){
-      verify = '<small>'+c.category+' · Awareness programme completion</small><small>Credential ID: '+c.credential+'</small>'+
-        '<details><summary>Programme details</summary><p>'+c.description+'</p><p>Skills: '+c.skills.join(', ')+'</p></details>';
-    }
-    grid.appendChild(el('<div class="cert-card card"><h4>'+c.name+'</h4><div class="cert-org">'+c.org+'</div><span class="cert-year">'+c.year+'</span>'+verify+'</div>'));
+  const toggle=document.querySelector('#moreTraining');
+  const panel=document.querySelector('#trainingPanel');
+  toggle.onclick=()=>{
+    panel.inert=!panel.inert;
+    toggle.setAttribute('aria-expanded',String(!panel.inert));
+    toggle.focus({preventScroll:true});
+  };
+  DATA.certifications.forEach(c=>{
+    const card=el(`<article class="cert-card card">
+      <button class="proof" data-doc="${c.id}" aria-label="Preview ${c.name}"><img loading="lazy" src="${c.thumb}" alt="" width="440" height="300"></button>
+      <small>${c.kind} ${c.extra?'':' · '+c.category}</small>
+      <h3>${c.name}</h3>
+      <div class="cert-org">${c.org}${c.date?'<br>'+c.date:''}</div>
+      <p>${c.description}</p>
+      ${c.credential?'<span class="credential-id">Credential ID · '+c.credential+'</span>':''}
+      ${c.skills?'<div class="topics">'+c.skills.slice(0,2).map(x=>'<span>'+x+'</span>').join('')+'</div>':''}
+      <div class="card-end">
+        ${c.courses?'<details><summary>Three courses</summary><ol>'+c.courses.map(t=>'<li>'+t+'</li>').join('')+'</ol><p>'+c.skills.slice(2).join(' · ')+'</p></details>':''}
+        ${c.url?'<a href="'+c.url+'" target="_blank" rel="noopener">'+(c.id==='ibm'?'Verify Credential':'Verification Portal')+' ↗</a>':''}
+        ${c.id==='python'?'<details><summary>View Related Projects</summary><button data-project="servershepherd">Server Shepherd</button><button data-project="diagramtool">AI-Assisted Collaborative Diagramming Tool</button></details>':''}
+        <div class="credential-actions">
+          <button class="btn btn-grad btn-sm" data-doc="${c.id}" aria-label="View Certificate · ${c.name}">View Certificate</button>
+          <a class="btn btn-outline btn-sm" href="documents/${c.file}" download="${c.download}" aria-label="Download Certificate · ${c.name}">Download</a>
+        </div>
+      </div>
+    </article>`);
+    card.querySelectorAll('[data-project]').forEach(b=>b.onclick=()=>openCase(DATA.projects.find(p=>p.id===b.dataset.project)));
+    document.getElementById(c.extra?'trainingGrid':'certsGrid').append(card);
   });
 }
 renderFilters(); renderProjects(); applyFilter(); renderCapabilities(); renderSkills();
@@ -383,10 +530,10 @@ var termCommands = {
   experience: function(){ DATA.experience.forEach(function(e){ termPrint('- '+e.role+' @ '+e.org+' ['+e.date+']'); }); },
   education: function(){ DATA.education.forEach(function(e){ termPrint('- '+e.role+' — '+e.org+' ['+e.date+']'); }); },
   certifications: function(){
-    termPrint('Certifications ('+DATA.certifications.length+')');
-    DATA.certifications.forEach(function(c){ termPrint('- '+c.name+' — '+c.org); });
+    termPrint('6 main credentials · 2 additional workshops and training programmes');
+    DATA.certifications.forEach(function(c){ termPrint((c.extra?'Additional · ':'')+c.name+' — '+c.org); });
   },
-  publications: function(){ termPrint('- InvestGuru — IJFMR Vol.6 Issue 2, Mar–Apr 2024 (DOI: 10.36948/ijfmr.2024.v06i02.15402)'); },
+  publications: function(){ termPrint('- Corel Linux — Operating Systems'); termPrint('- InvestGuru — IJFMR Vol.6 Issue 2, Mar–Apr 2024 (DOI: 10.36948/ijfmr.2024.v06i02.15402)'); },
   contact: function(){ termPrint('Email: christyjohn0607@gmail.com'); termPrint('Phone: +91 9495870142'); termPrint('LinkedIn: linkedin.com/in/christy-john-4ab98224a'); },
   github: function(){ termPrint('github.com/ChristyJohn06', 'amb'); window.open('https://github.com/ChristyJohn06','_blank'); },
   clear: function(){ termOutput.innerHTML = ''; },
@@ -415,9 +562,10 @@ var cmdkActions = [
   {label:'Open LinkedIn', run:function(){ window.open('https://www.linkedin.com/in/christy-john-4ab98224a','_blank'); }},
   {label:'Download Resume', run:function(){ handleResumeDownload(); }}, {label:'Contact Me', run:function(){ scrollToSel('#contact'); }}
 ];
+cmdkActions.push({label:'Read Corel Linux',run:()=>showDoc('corel')},{label:'InvestGuru publication certificate',run:()=>showDoc('publication')});
 DATA.certifications.forEach(function(c,i){
-  cmdkActions.push({label:c.name+' — '+c.org, keywords:[c.programme,c.category,c.credential,c.skills].join(' '),
-    run:function(){ document.querySelectorAll('#certsGrid .proof')[i].click(); }});
+  cmdkActions.push({label:c.name+' — '+c.org, keywords:[c.kind,c.category,c.credential,c.skills].join(' '),
+    run:function(){ showDoc(c.id); }});
 });
 function scrollToSel(sel){ var t = document.querySelector(sel); if (t) t.scrollIntoView({behavior: reduceMotion?'auto':'smooth'}); }
 function renderCmdk(filter){

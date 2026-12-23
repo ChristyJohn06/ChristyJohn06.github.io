@@ -25,6 +25,7 @@
 {"@context":"https://schema.org","@type":"Person","name":"Christy John","jobTitle":"Software Developer",
 "url":"https://christyjohn06.github.io/","email":"mailto:christyjohn0607@gmail.com","telephone":"+91 9495870142",
 "address":{"@type":"PostalAddress","addressRegion":"Kerala","addressCountry":"IN"},
+"hasCredential":[{"@type": "EducationalOccupationalCredential", "name": "Generative AI for Software Developers", "credentialCategory": "Specialization", "url": "https://christyjohn06.github.io/documents/ibm-generative-ai-specialization.jpg"}, {"@type": "EducationalOccupationalCredential", "name": "Python Development Training", "credentialCategory": "Training", "url": "https://christyjohn06.github.io/documents/infotact-python-training.pdf"}, {"@type": "EducationalOccupationalCredential", "name": "Android using Flutter", "credentialCategory": "Participation", "url": "https://christyjohn06.github.io/documents/flutter.pdf"}, {"@type": "EducationalOccupationalCredential", "name": "Web Development", "credentialCategory": "Completion", "url": "https://christyjohn06.github.io/documents/web.pdf"}, {"@type": "EducationalOccupationalCredential", "name": "Data Analytics", "credentialCategory": "Completion", "url": "https://christyjohn06.github.io/documents/analytics.pdf"}, {"@type": "EducationalOccupationalCredential", "name": "Cyber First Responder Awareness Programme", "credentialCategory": "Awareness", "url": "https://christyjohn06.github.io/documents/cyber-first-responder.pdf"}, {"@type": "EducationalOccupationalCredential", "name": "Data Science Workshop", "credentialCategory": "Certificate of Participation", "url": "https://christyjohn06.github.io/documents/coderzon-data-science.pdf"}, {"@type": "EducationalOccupationalCredential", "name": "Voice of Stakeholder (VOS) Training", "credentialCategory": "Certificate of Appreciation", "url": "https://christyjohn06.github.io/documents/kdisc-vos-training.pdf"}],
 "sameAs":["https://github.com/ChristyJohn06","https://www.linkedin.com/in/christy-john-4ab98224a"]}
 </script>
 </head>
@@ -45,7 +46,7 @@
     <a class="logo" href="#home"><img src="assets/mark.svg" alt="" width="36" height="36">Christy John</a>
     <nav class="nav-links" id="navLinks">
       <a href="#home" class="active">Home</a><a href="#about">About</a><a href="#projects">Projects</a>
-      <a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#contact">Contact</a>
+      <a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
     </nav>
     <div class="nav-right">
       <button class="kbd-btn" id="cmdkBtnDesktop">Search <kbd>Ctrl</kbd><kbd>K</kbd></button>
@@ -163,28 +164,32 @@
 <section id="publications">
   <div class="wrap">
     <div class="reveal">
-      <div class="eyebrow"><span class="stop">STOP 07</span>Publications &amp; Research</div>
-      <h2 class="section-title">Published work</h2>
+      <div class="eyebrow"><span class="stop">STOP 07</span>Academic work</div>
+      <h2 class="section-title">Research &amp; Publications</h2>
     </div>
     <div class="pub-card card reveal">
       <div class="pub-icon">📄</div>
       <div>
-        <h3>InvestGuru — Stock Analysis and Future Prediction Using LSTM</h3>
-        <p>A stock price prediction system built with Python, Django and LSTM-based machine learning, using Kaggle datasets for preprocessing, feature engineering and predictive analytics.</p>
+        <h3>InvestGuru</h3>
+        <p>Stock analysis and future prediction using LSTM. The paper explores how historical market data can inform stock price predictions.</p>
         <div class="pub-meta">
           International Journal for Multidisciplinary Research (IJFMR) · Volume 6, Issue 2 · March–April 2024<br>
           DOI: 10.36948/ijfmr.2024.v06i02.15402<br>
           Authors: Veena V Nair, Mrithul Rajesh R, Sanjay U Menon, Christy John, Praveen S
         </div>
-        <div style="margin-top:14px;"><a class="btn btn-outline btn-sm" href="https://doi.org/10.36948/ijfmr.2024.v06i02.15402" target="_blank" rel="noopener">View Publication ↗</a></div>
+        <div class="credential-actions">
+          <a class="btn btn-grad btn-sm" href="https://www.ijfmr.com/papers/2024/2/15402.pdf" target="_blank" rel="noopener">Read Research Paper</a>
+          <a class="btn btn-outline btn-sm" href="https://doi.org/10.36948/ijfmr.2024.v06i02.15402" target="_blank" rel="noopener">Visit Official Publication</a>
+          <button class="btn btn-outline btn-sm" data-doc="publication">View Publication Certificate</button>
+          <a class="btn btn-outline btn-sm" href="https://github.com/ChristyJohn06/InvestGuru" target="_blank" rel="noopener">View GitHub Repository</a></div>
       </div>
     </div>
     <div class="pub-card card reveal" style="margin-top:18px;">
       <div class="pub-preview"><img src="./previews/corel-thumb0.jpg" alt="Preview of Operating Systems - Corel Linux publication"></div>
       <div>
-        <h3>Operating System — Corel Linux</h3>
+        <h3>Corel Linux – Operating Systems</h3>
         <p>An academic publication prepared for Operating Systems coursework, covering the history, evolution and features of Corel Linux. The original two-page PDF is included directly in this portfolio.</p>
-        <div class="pub-meta">Academic Publication · Operating Systems · Corel Linux · 2 pages</div>
+        <div class="pub-meta">Academic Book Chapter · Operating Systems · Corel Linux · 2 pages</div>
         <div class="pub-actions">
           <button class="btn btn-grad btn-sm" id="openCorelPdf">Read Publication ↗</button>
           <a class="btn btn-outline btn-sm" href="./documents/corel.pdf" download="Operating Systems - Corel Linux.pdf">Download PDF</a>
@@ -198,9 +203,12 @@
   <div class="wrap">
     <div class="reveal">
       <div class="eyebrow"><span class="stop">STOP 08</span>Certifications</div>
-      <h2 class="section-title">Certifications</h2>
+      <h2 class="section-title">Certifications &amp; Professional Training</h2>
+      <p class="credential-intro">Industry-recognised courses, technical training and professional development across software engineering, artificial intelligence and emerging technologies.</p>
     </div>
     <div class="certs-row" id="certsGrid"></div>
+    <button id="moreTraining" aria-expanded="false" aria-controls="trainingPanel">Additional Training &amp; Workshops</button>
+    <div id="trainingPanel" inert><div><div class="certs-row" id="trainingGrid"></div></div></div>
   </div>
 </section>
 
@@ -263,7 +271,7 @@
         <div class="term-input-row"><span class="pr">christy@portfolio:~$</span>
           <input type="text" id="termInput" autocomplete="off" spellcheck="false" aria-label="Terminal command input"></div>
       </div>
-      <div class="term-hint">Try: help · about · skills · projects · experience · education · publications · github · contact · resume · clear</div>
+      <div class="term-hint">Try: help · about · skills · projects · experience · education · publications · certifications · github · contact · resume · clear</div>
     </div>
   </div>
 </section>
@@ -303,7 +311,7 @@
       <a class="social-btn" href="https://www.linkedin.com/in/christy-john-4ab98224a" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
       <a class="social-btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=christyjohn0607@gmail.com" target="_blank" rel="noopener" aria-label="Email"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg></a>
     </div>
-    <p>© 2026 Christy John</p>
+    <a href="#certifications">Certifications</a><p>© 2026 Christy John</p>
   </div>
 </footer>
 
@@ -321,7 +329,15 @@
   </div>
 </div>
 
-<dialog id="viewer" aria-labelledby="docTitle"><div class="vhead"><strong id="docTitle"></strong><a id="save" download>Download PDF</a><button aria-label="Close preview" id="dismiss">Close ×</button></div><div id="sheets"></div></dialog>
+<dialog id="viewer" aria-labelledby="docTitle">
+  <div class="vhead"><strong id="docTitle"></strong><button id="dismiss" autofocus aria-label="Close preview">Close ×</button></div>
+  <div class="pdf-tools">
+    <a id="save" download>Download Original</a>
+    <a id="original" target="_blank" rel="noopener">Open in New Tab ↗</a>
+    <button id="zoom">Zoom in</button>
+  </div>
+  <div id="sheets" tabindex="0" aria-label="Document pages"></div>
+</dialog>
 <script src="assets/demos.js" defer></script>
 <script src="assets/portfolio.js" defer></script>
 <script src="assets/estate.js" defer></script>
