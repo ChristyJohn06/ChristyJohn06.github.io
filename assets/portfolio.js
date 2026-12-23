@@ -117,7 +117,14 @@ var DATA = {
     { name:"Web Development", org:"Malaaq Tech", year:"2023" },
     { name:"Android Development using Flutter", org:"Srishti Innovative Educational Services", year:"2025" },
     { name:"Python Development Internship", org:"Infotact Solutions", year:"Issued Sep 2025" },
-    { name:"Generative AI for Software Developers Specialization", org:"IBM · Coursera", year:"Completed" , url:"https://www.coursera.org/specializations/generative-ai-for-software-developers" }
+    { name:"Generative AI for Software Developers Specialization", org:"IBM · Coursera", year:"Completed" , url:"https://www.coursera.org/specializations/generative-ai-for-software-developers" },
+    {
+      id:'cyber-first-responder', name:'Cyber First Responder', org:'Kerala Police',
+      programme:'Cyber First Responder Awareness Programme', credential:'87713000039133397',
+      category:'Cybersecurity Awareness', year:'Completed',
+      description:'Successfully completed the Cyber First Responder Awareness Programme conducted by Kerala Police and took the Cyber Safety Pledge, demonstrating a commitment to responsible digital practices, online safety and cybersecurity awareness.',
+      skills:['Cybersecurity Awareness','Cyber Safety','Information Security Awareness','Responsible Digital Practices']
+    }
   ]
 };
 
@@ -283,6 +290,10 @@ function renderCerts(){
   var grid = document.getElementById('certsGrid');
   DATA.certifications.forEach(function(c){
     var verify = c.url ? '<div style="margin-top:12px;"><a class="btn btn-outline btn-sm" href="'+c.url+'" target="_blank" rel="noopener">View on Coursera ↗</a></div>' : '';
+    if(c.credential){
+      verify = '<small>'+c.category+' · Awareness programme completion</small><small>Credential ID: '+c.credential+'</small>'+
+        '<details><summary>Programme details</summary><p>'+c.description+'</p><p>Skills: '+c.skills.join(', ')+'</p></details>';
+    }
     grid.appendChild(el('<div class="cert-card card"><h4>'+c.name+'</h4><div class="cert-org">'+c.org+'</div><span class="cert-year">'+c.year+'</span>'+verify+'</div>'));
   });
 }
@@ -365,12 +376,16 @@ var termInput = document.getElementById('termInput');
 function termPrint(text, cls){ var d = document.createElement('div'); d.className = 'line ' + (cls||''); d.textContent = text; termOutput.appendChild(d); termOutput.scrollTop = termOutput.scrollHeight; }
 function termPrompt(cmd){ var d = document.createElement('div'); d.className = 'line'; d.textContent = 'christy@portfolio:~$ '+cmd; termOutput.appendChild(d); }
 var termCommands = {
-  help: function(){ termPrint('Commands: help, about, skills, projects, experience, education, publications, github, contact, resume, clear'); },
+  help: function(){ termPrint('Commands: help, about, skills, projects, experience, education, publications, certifications, github, contact, resume, clear'); },
   about: function(){ termPrint('Christy John — Software Developer, MCA graduate from Kerala, India.'); termPrint('Python, backend, AI/ML, Flutter and real-time applications.'); },
   skills: function(){ termPrint('Python, Django, FastAPI, Flutter, React.js, MongoDB, MySQL, PostgreSQL, WebSockets, AI/ML', 'amb'); },
   projects: function(){ DATA.projects.forEach(function(p){ termPrint('- '+p.title+' ('+p.category+')'); }); },
   experience: function(){ DATA.experience.forEach(function(e){ termPrint('- '+e.role+' @ '+e.org+' ['+e.date+']'); }); },
   education: function(){ DATA.education.forEach(function(e){ termPrint('- '+e.role+' — '+e.org+' ['+e.date+']'); }); },
+  certifications: function(){
+    termPrint('Certifications ('+DATA.certifications.length+')');
+    DATA.certifications.forEach(function(c){ termPrint('- '+c.name+' — '+c.org); });
+  },
   publications: function(){ termPrint('- InvestGuru — IJFMR Vol.6 Issue 2, Mar–Apr 2024 (DOI: 10.36948/ijfmr.2024.v06i02.15402)'); },
   contact: function(){ termPrint('Email: christyjohn0607@gmail.com'); termPrint('Phone: +91 9495870142'); termPrint('LinkedIn: linkedin.com/in/christy-john-4ab98224a'); },
   github: function(){ termPrint('github.com/ChristyJohn06', 'amb'); window.open('https://github.com/ChristyJohn06','_blank'); },
@@ -400,10 +415,14 @@ var cmdkActions = [
   {label:'Open LinkedIn', run:function(){ window.open('https://www.linkedin.com/in/christy-john-4ab98224a','_blank'); }},
   {label:'Download Resume', run:function(){ handleResumeDownload(); }}, {label:'Contact Me', run:function(){ scrollToSel('#contact'); }}
 ];
+DATA.certifications.forEach(function(c,i){
+  cmdkActions.push({label:c.name+' — '+c.org, keywords:[c.programme,c.category,c.credential,c.skills].join(' '),
+    run:function(){ document.querySelectorAll('#certsGrid .proof')[i].click(); }});
+});
 function scrollToSel(sel){ var t = document.querySelector(sel); if (t) t.scrollIntoView({behavior: reduceMotion?'auto':'smooth'}); }
 function renderCmdk(filter){
   cmdkList.innerHTML = '';
-  cmdkActions.filter(function(a){ return !filter || a.label.toLowerCase().indexOf(filter.toLowerCase())>-1; }).forEach(function(a){
+  cmdkActions.filter(function(a){ return !filter || (a.label+' '+(a.keywords||'')).toLowerCase().indexOf(filter.toLowerCase())>-1; }).forEach(function(a){
     var item = el('<button class="cmdk-item"><span>'+a.label+'</span><span class="k">↵</span></button>');
     item.addEventListener('click', function(){ a.run(); closeCmdk(); });
     cmdkList.appendChild(item);

@@ -22,6 +22,14 @@ header.nav{background:#faf8eff5;backdrop-filter:blur(14px);border-bottom:1px sol
 .term-bar{background:#102f26}.profile-code{margin:22px 0}.profile-code summary{cursor:pointer;color:var(--cyan);font-weight:600;margin-bottom:12px}.tl-org a{text-decoration:underline;text-underline-offset:4px}.cmdk-item{display:flex;width:100%;text-align:left;background:transparent;border:0}
 .cert-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.proof{background:none;color:var(--text);width:100%;text-align:left;border:none;margin-bottom:10px;font-weight:600}.proof img{object-fit:contain;display:block;background:white;width:100%;height:auto;aspect-ratio:1.57;border:1px solid var(--border);border-radius:6px;margin-bottom:12px}.proof:hover span{text-decoration:underline}
 #viewer{margin:auto;border:none;border-radius:10px;width:min(950px,94vw);background:var(--bg);color:var(--text);max-height:92dvh}
+.cert-card details{font-size:.9rem;overflow-wrap:anywhere}
+.cert-card summary{cursor:pointer;text-decoration:underline}
+.cert-card details p{margin:8px 0}
+.pdf-tools{display:flex;align-items:center;justify-content:space-between;padding:0 16px 10px;font-size:14px}
+.pdf-tools a{text-decoration:underline}
+.pdf-tools button{padding:10px;color:var(--text);background:white;border:1px solid var(--border);border-radius:5px}
+.pdf-tools + #sheets{max-height:65dvh}
+#sheets img.enlarged{width:1800px;max-width:none}
 #viewer::backdrop{background:#08281fbc}.vhead{display:flex;align-items:center;gap:17px;flex-wrap:wrap;padding:14px 20px;font-size:14px}.vhead strong{flex:1;min-width:115px}.vhead a{text-decoration:underline}.vhead button{background:var(--text);color:white;border:0;border-radius:4px;padding:10px 14px}
 #sheets{overflow:auto;max-height:calc(92dvh - 110px);background:#e0ddce;padding:10px}#sheets img{display:block;width:100%;margin:auto auto 10px}
 body:has(dialog[open]){overflow:hidden}.modal,.cmdk,.cmdk-box{background:var(--bg)}.modal-close,.cmdk-input{color:var(--text)}
