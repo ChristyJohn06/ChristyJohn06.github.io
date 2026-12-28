@@ -58,7 +58,7 @@ var DATA = {
       description:"I built a bilingual storybook for children and published a companion AI skill on Agensi. Families and teachers can switch languages, listen offline and turn a story into a reading quiz.",
       tech:["React","Node.js","Gemini","Python"],
       github:"https://github.com/ChristyJohn06/Assistive-Story-Companion", visual:"story",
-      marketplace:"https://www.agensi.io/skills?q=Assistive+Story+Companion",
+      marketplace:"https://www.agensi.io/skills/assistive-story-companion-english-malayalam",
       case:{
         overview:"The project began as an educational tool for Buds School, Dhoni. Readers can follow the same story in English and Malayalam, adjust the text size and listen at their own pace.",
         features:["Read 39 bilingual stories in the local web app without an API key.","Generate new stories with optional Google Gemini integration.","Save favourites and practise comprehension with questions."],
@@ -361,7 +361,7 @@ function archDiagramHtml(stages){
   return '<div class="arch-diagram">'+boxes.join('')+'</div>';
 }
 function storyLinks(p){
-  return '<a class="btn btn-grad btn-sm" target="_blank" rel="noopener" href="'+p.marketplace+'">Search Agensi</a>'+
+  return '<a class="btn btn-grad btn-sm" target="_blank" rel="noopener" href="'+p.marketplace+'">View on Agensi</a>'+
     '<a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="'+p.github+'">Web app on GitHub</a>';
 }
 function storyGallery(shots){
