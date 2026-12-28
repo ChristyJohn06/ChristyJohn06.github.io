@@ -55,12 +55,12 @@ var DATA = {
       }},
     { id:"storycompanion", title:"Assistive Story Companion", category:"English & Malayalam · Educational technology",
       context:"Published on Agensi · Dec 2026", tags:['react','ai'],
-      description:"I built a bilingual storybook for children and published a companion AI skill on Agensi. Families and teachers can switch languages, listen offline and turn a story into a reading quiz.",
+      description:"My MCA team and I built a storybook for Buds School, Dhoni. I later upgraded the app independently and published an English and Malayalam AI skill on Agensi.",
       tech:["React","Node.js","Gemini","Python"],
       github:"https://github.com/ChristyJohn06/Assistive-Story-Companion", visual:"story",
       marketplace:"https://www.agensi.io/skills/assistive-story-companion-english-malayalam",
       case:{
-        overview:"The project began as an educational tool for Buds School, Dhoni. Readers can follow the same story in English and Malayalam, adjust the text size and listen at their own pace.",
+        overview:"My teammates and I developed the original application for Buds School, Dhoni, during our MCA. After the group project ended, I independently enhanced the app and developed the commercial AI skill I published on Agensi. Readers can follow the same story in English and Malayalam, adjust the text size and listen at their own pace.",
         features:["Read 39 bilingual stories in the local web app without an API key.","Generate new stories with optional Google Gemini integration.","Save favourites and practise comprehension with questions."],
         technologies:"React and Node.js power the web app. The separate paid skill runs in a compatible AI agent. Creating a downloadable HTML reader requires Python 3.9+ and file generation.",
         architecture:["React","Node.js","Gemini","Bilingual story"]
