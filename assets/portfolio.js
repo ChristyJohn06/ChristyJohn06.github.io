@@ -53,16 +53,17 @@ var DATA = {
         technologies:"Flutter, Django REST Framework, Next.js, SQLite, Redis, JWT and AWS.",
         architecture:["Flutter + Next.js","Django REST API","Storage + Redis"]
       }},
-    { id:"storycompanion", title:"AI-Powered Assistive Story Companion", category:"Generative AI | React | OpenAI API",
-      context:"Built for Buds School, Dhoni", tags:['react','ai'],
-      description:"An AI-powered educational application that generates personalized interactive stories from user prompts, built as a support/educational tool for Buds School.",
-      tech:["React.js","OpenAI API","Prompt Engineering","Generative AI"],
-      github:null, demo:null, visual:"story",
+    { id:"storycompanion", title:"Assistive Story Companion", category:"English & Malayalam · Educational technology",
+      context:"Published on Agensi · Dec 2026", tags:['react','ai'],
+      description:"I built a bilingual storybook for children and published a companion AI skill on Agensi. Families and teachers can switch languages, listen offline and turn a story into a reading quiz.",
+      tech:["React","Node.js","Gemini","Python"],
+      github:"https://github.com/ChristyJohn06/Assistive-Story-Companion", visual:"story",
+      marketplace:"https://www.agensi.io/skills?q=Assistive+Story+Companion",
       case:{
-        overview:"An AI-powered educational application designed to generate personalized interactive stories based on user prompts, built as a support/educational tool for Buds School, Dhoni. No medical, therapeutic or clinical outcomes are claimed.",
-        features:["Personalized story generation from user prompts","Interactive interface for educational storytelling","Generative AI integration via the OpenAI API","UX optimization for younger users"],
-        technologies:"React.js for the interface, the OpenAI API for story generation, and prompt engineering to keep output age-appropriate.",
-        architecture:["User Prompt","OpenAI API","Generated Story","React Interface"]
+        overview:"The project began as an educational tool for Buds School, Dhoni. Readers can follow the same story in English and Malayalam, adjust the text size and listen at their own pace.",
+        features:["Read 39 bilingual stories in the local web app without an API key.","Generate new stories with optional Google Gemini integration.","Save favourites and practise comprehension with questions."],
+        technologies:"React and Node.js power the web app. The separate paid skill runs in a compatible AI agent. Creating a downloadable HTML reader requires Python 3.9+ and file generation.",
+        architecture:["React","Node.js","Gemini","Bilingual story"]
       }},
     { id:"investguru", title:"InvestGuru — Stock Analysis and Prediction System", category:"Python | Django | Machine Learning | LSTM",
       context:"Personal / published research", tags:['python','ai'], research:true,
@@ -277,13 +278,7 @@ function visualFor(v){
       '<div class="phone-card"><div><div class="name">Cart</div><div class="role">2 items</div></div><span class="phone-dot" style="background:#f5a524;"></span></div>'+
       '<div class="phone-navbar"><span></span><span class="active"></span><span></span></div>');
   }
-  if (v==='story'){
-    return mockFrame('<div class="phone-topbar"><span>Story Companion</span><span>09:41</span></div>'+
-      '<div class="phone-block" style="padding:8px; display:flex; flex-direction:column; gap:5px;">'+
-      '<div style="background:rgba(45,212,191,0.12); border-radius:8px; padding:6px 8px; font-size:7px; color:#5eead4; align-self:flex-start;">Tell me a story about a curious fox…</div>'+
-      '<div style="background:rgba(255,255,255,0.06); border-radius:8px; padding:6px 8px; font-size:6.5px; color:#8b96a5; align-self:flex-end;">Once upon a time, in a quiet forest…</div>'+
-      '</div><div class="phone-navbar"><span></span><span></span><span class="active"></span></div>');
-  }
+  if (v==='story') return '<img class="story-cover" loading="lazy" src="previews/story/cover.png" alt="Assistive Story Companion with The lost feather open in the reader">';
   return '';
 }
 function dashMockup(kind){
@@ -346,6 +341,11 @@ function renderProjects(){
       '</div>'
     );
     card.querySelector('.case-btn').addEventListener('click', function(){ openCase(p); });
+    if(p.id==='storycompanion'){
+      card.id='assistive-story-companion';
+      card.querySelector('.case-btn').textContent='Details & screenshots';
+      card.querySelector('.project-actions').insertAdjacentHTML('beforeend',storyLinks(p));
+    }
     list.appendChild(card);
   });
 }
@@ -359,6 +359,16 @@ function archDiagramHtml(stages){
   var boxes = ['<span class="arch-box">'+stages[0]+'</span>'];
   for (var i=1;i<stages.length;i++){ boxes.push('<span class="arch-arrow">→</span><span class="arch-box">'+stages[i]+'</span>'); }
   return '<div class="arch-diagram">'+boxes.join('')+'</div>';
+}
+function storyLinks(p){
+  return '<a class="btn btn-grad btn-sm" target="_blank" rel="noopener" href="'+p.marketplace+'">Search Agensi</a>'+
+    '<a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="'+p.github+'">Web app on GitHub</a>';
+}
+function storyGallery(shots){
+  return '<div class="story-gallery">'+shots.map(function(shot){
+    var src='previews/story/'+shot[0]+'.png';
+    return '<a href="'+src+'" target="_blank" rel="noopener"><img loading="lazy" src="'+src+'" alt="'+shot[1]+'"><span>'+shot[1]+'</span></a>';
+  }).join('')+'</div>';
 }
 let previousFocus;
 function openCase(p){
@@ -376,6 +386,15 @@ function openCase(p){
   ];
   if(p.id==='field-tracking') rows.push(['06','Application Screenshots',
     '<div class="exec-shots"><img loading="lazy" src="previews/exec-login.webp" alt="FieldTracking sign-in screen"><img loading="lazy" src="previews/exec-tasks.webp" alt="Task dispatch with map and sample assignments"></div>']);
+  if(p.id==='storycompanion'){
+    rows=[
+      ['01','Project overview','<p>'+c.overview+'</p>'],
+      ['02','Agensi publication · December 2026','<p><strong>Assistive Story Companion – English &amp; Malayalam</strong> · v1.0 · US$23.99 one-time at launch</p><p>The paid skill includes 41 bilingual stories, personalised storytelling, vocabulary activities and an exportable reader with offline narration. Its source code and package remain private.</p><div class="project-actions story-links">'+storyLinks(p)+'</div>'],
+      ['03','Agensi reader · open any screenshot',storyGallery([['english','English'],['malayalam','Malayalam'],['audio','Offline narration'],['night','Night mode'],['quiz','Reading quiz']])],
+      ['04','Storybook web app',rows[1][2]+storyGallery([['library','Story library'],['storybook','Malayalam reader']])],
+      ['05','Technology','<p>'+c.technologies+'</p>']
+    ];
+  }
   modalBody.innerHTML = rows.map(function(r){
     return '<div class="case-row"><div class="case-num">'+r[0]+'</div><div><h4>'+r[1]+'</h4>'+r[2]+'</div></div>';
   }).join('');

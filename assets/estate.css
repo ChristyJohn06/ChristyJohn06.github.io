@@ -81,3 +81,16 @@ body:has(dialog[open]){overflow:hidden}.modal,.cmdk,.cmdk-box{background:var(--b
 #gold{touch-action:pan-y}
 .modal-body,.modal-head{overflow-wrap:anywhere}
 @media(max-width:540px){.modal-head{padding:16px}.modal-head h2{font-size:19px}.modal-body{padding:16px}.modal-close{flex-shrink:0}.hero-actions .btn{padding:10px;font-size:12px}.hero-actions{column-gap:8px}}
+
+/* Bilingual storybook showcase */
+#assistive-story-companion{scroll-margin-top:90px}
+#assistive-story-companion .project-visual{background:#fefbf4;padding:0;min-width:0}
+.story-cover{display:block;width:100%;height:auto}
+.story-links{margin-top:12px}
+.story-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.story-gallery a{display:block;border:1px solid var(--border);border-radius:7px;background:#fffcf5;overflow:hidden;color:var(--cyan);font-size:13px;font-weight:600}
+.story-gallery a:hover{border-color:currentColor}
+.story-gallery img{display:block;width:100%;aspect-ratio:1.35;object-fit:contain}
+.story-gallery span{display:block;padding:8px 12px;border-top:1px solid var(--border)}
+.case-row:has(.story-gallery)>div:last-child{min-width:0}
+@media(max-width:560px){.story-gallery{grid-template-columns:1fr}#assistive-story-companion .project-body{padding:20px}}
